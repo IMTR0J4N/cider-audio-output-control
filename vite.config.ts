@@ -62,5 +62,9 @@ export default defineConfig({
       ce_prefix: packageJson?.plugin?.ce_prefix || 'mce',
       identifier: packageJson?.plugin?.identifier || 'mce',
     },
+    // The pluginkit references __PLUGINSYS__ as a bare identifier at module level.
+    // Cider exposes it as window.__PLUGINSYS__ at runtime — this replace makes the
+    // bundled code use a safe property access instead of a bare variable reference.
+    '__PLUGINSYS__': 'window.__PLUGINSYS__',
   }
 })
